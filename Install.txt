@@ -1,0 +1,10 @@
+g++ wif_brute_autofill.cpp base58.cpp -o wif_brute -lssl -lcrypto -lstdc++ -lm  
+./wif_brute
+
+
+//--------------------------------- AVX 
+g++ -O3 -std=c++17 wif_brute_avx.cpp base58.cpp -o wif_brute_avx -lssl -lcrypto -lpthread
+./wif_brute_avx
+
+
+g++ -O3 -mavx2 -fopenmp -flto -march=native wif_brute_avx.cpp base58.cpp -o wif_brute_avx -lssl -lcrypto -lpthread 
